@@ -42,17 +42,18 @@ import subprocess
 import sys
 from typing import Annotated, Any, Literal
 
-from pydantic import Field
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
+# pydantic sat outside this guard, so `saydo-mcp` without the [mcp] extra died on a
+# bare ModuleNotFoundError. Both optional imports now give the one line that fixes it.
 try:
+    from pydantic import Field
     from mcp.server import MCPServer
 except ImportError:                                       # pragma: no cover
     raise SystemExit(
-        "The MCP server needs the optional dependency:\n"
-        "    pip install 'mcp>=1.29'")
+        "The MCP server needs the optional dependencies:\n"
+        "    pip install 'saydo[mcp]'")
 
 import jcs                                                # noqa: E402
 import registry as registry_mod                           # noqa: E402
